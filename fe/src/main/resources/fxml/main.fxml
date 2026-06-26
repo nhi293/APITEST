@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.apitester.controller.MainController">
+
+    <BorderPane fx:id="mainBorderPane">
+
+        <!-- TOP BAR -->
+        <top>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+                <Label text="⚡ API Tester" styleClass="app-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="usernameLabel" text="admin" style="-fx-text-fill: #A0A0A0;"/>
+                <Button text="⚙" onAction="#handleSettings" styleClass="button-secondary,button-small"
+                        style="-fx-font-size: 16px; -fx-min-width: 36; -fx-min-height: 36;"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="button-secondary,button-small"/>
+            </HBox>
+        </top>
+
+        <!-- LEFT SIDEBAR -->
+        <left>
+            <VBox styleClass="sidebar" spacing="0">
+                <TabPane fx:id="sidebarTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+                    <!-- Collections Tab -->
+                    <Tab text="Collections">
+                        <VBox spacing="8" style="-fx-padding: 8;">
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Button text="+ New" onAction="#handleNewCollection"
+                                        styleClass="button-small" prefHeight="28"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <TreeView fx:id="collectionsTree" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- History Tab -->
+                    <Tab text="History">
+                        <VBox spacing="8" style="-fx-padding: 8;">
+                            <ListView fx:id="historyList" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+
+                </TabPane>
+            </VBox>
+        </left>
+
+        <!-- CENTER CONTENT -->
+        <center>
+            <VBox spacing="0" style="-fx-padding: 12;">
+
+                <!-- Request URL Bar -->
+                <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 0 0 12 0;">
+                    <ComboBox fx:id="methodSelector" styleClass="method-selector" prefHeight="40"/>
+                    <TextField fx:id="urlField" promptText="Enter request URL"
+                               styleClass="request-url-field" HBox.hgrow="ALWAYS" prefHeight="40"/>
+                    <Button fx:id="sendButton" text="Send" onAction="#handleSend"
+                            styleClass="send-button" prefHeight="40"/>
+                    <Button text="Save" onAction="#handleSave"
+                            styleClass="button-secondary" prefHeight="40"/>
+                </HBox>
+
+                <!-- Request / Response Split -->
+                <SplitPane fx:id="mainSplitPane" orientation="VERTICAL" dividerPositions="0.45"
+                           VBox.vgrow="ALWAYS">
+
+                    <!-- REQUEST SECTION -->
+                    <TabPane fx:id="requestTabPane" tabClosingPolicy="UNAVAILABLE">
+
+                        <!-- Params Tab -->
+                        <Tab text="Params">
+                            <VBox spacing="6" style="-fx-padding: 8;">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Button text="+ Add Param" onAction="#handleAddParam"
+                                            styleClass="button-secondary,button-small"/>
+                                    <Button text="Remove Selected" onAction="#handleRemoveParam"
+                                            styleClass="button-secondary,button-small"/>
+                                </HBox>
+                                <TableView fx:id="paramsTable" VBox.vgrow="ALWAYS" editable="true">
+                                    <columns>
+                                        <TableColumn fx:id="paramKeyCol" text="Key" prefWidth="200"/>
+                                        <TableColumn fx:id="paramValueCol" text="Value" prefWidth="300"/>
+                                    </columns>
+                                    <placeholder>
+                                        <Label text="No query parameters. Click '+ Add Param' to add." styleClass="label-muted"/>
+                                    </placeholder>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Headers Tab -->
+                        <Tab text="Headers">
+                            <VBox spacing="6" style="-fx-padding: 8;">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Button text="+ Add Header" onAction="#handleAddHeader"
+                                            styleClass="button-secondary,button-small"/>
+                                    <Button text="Remove Selected" onAction="#handleRemoveHeader"
+                                            styleClass="button-secondary,button-small"/>
+                                </HBox>
+                                <TableView fx:id="headersTable" VBox.vgrow="ALWAYS" editable="true">
+                                    <columns>
+                                        <TableColumn fx:id="headerKeyCol" text="Key" prefWidth="200"/>
+                                        <TableColumn fx:id="headerValueCol" text="Value" prefWidth="300"/>
+                                    </columns>
+                                    <placeholder>
+                                        <Label text="No custom headers. Click '+ Add Header' to add." styleClass="label-muted"/>
+                                    </placeholder>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Body Tab -->
+                        <Tab text="Body">
+                            <VBox spacing="6" style="-fx-padding: 8;">
+                                <Label text="Request Body (JSON)" styleClass="settings-label"/>
+                                <TextArea fx:id="requestBodyArea" VBox.vgrow="ALWAYS"
+                                          promptText='{"key": "value"}'
+                                          style="-fx-font-family: 'Consolas', monospace;"/>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Auth Tab -->
+                        <Tab text="Auth">
+                            <VBox spacing="12" style="-fx-padding: 16;">
+                                <VBox spacing="4">
+                                    <Label text="Authorization Type" styleClass="settings-label"/>
+                                    <ComboBox fx:id="authTypeCombo" prefWidth="200"/>
+                                </VBox>
+                                <VBox spacing="4">
+                                    <Label text="Token" styleClass="settings-label"/>
+                                    <TextField fx:id="tokenField" promptText="Enter Bearer token"
+                                               prefHeight="36"/>
+                                </VBox>
+                            </VBox>
+                        </Tab>
+
+                    </TabPane>
+
+                    <!-- RESPONSE SECTION -->
+                    <VBox spacing="8">
+                        <!-- Response Status Bar -->
+                        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 8 8 4 8;">
+                            <Label text="Response" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="statusCodeLabel" styleClass="status-badge"/>
+                            <Label fx:id="responseTimeLabel" styleClass="label-secondary"/>
+                            <Label fx:id="responseSizeLabel" styleClass="label-secondary"/>
+                        </HBox>
+
+                        <!-- Response Tabs -->
+                        <TabPane fx:id="responseTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+                            <!-- Response Body -->
+                            <Tab text="Body">
+                                <TextArea fx:id="responseBodyArea" editable="false"
+                                          styleClass="response-body"
+                                          promptText="Response will appear here..."/>
+                            </Tab>
+
+                            <!-- Response Headers -->
+                            <Tab text="Headers">
+                                <TableView fx:id="responseHeadersTable">
+                                    <columns>
+                                        <TableColumn fx:id="resHeaderKeyCol" text="Header" prefWidth="250"/>
+                                        <TableColumn fx:id="resHeaderValueCol" text="Value" prefWidth="400"/>
+                                    </columns>
+                                    <placeholder>
+                                        <Label text="No response headers yet." styleClass="label-muted"/>
+                                    </placeholder>
+                                </TableView>
+                            </Tab>
+
+                            <!-- AI Analysis -->
+                            <Tab text="AI Analysis">
+                                <ScrollPane fitToWidth="true" style="-fx-padding: 8;">
+                                    <VBox fx:id="aiPanel" styleClass="ai-panel" spacing="12">
+                                        <Label text="AI Error Analysis" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                        <Separator/>
+
+                                        <VBox spacing="4">
+                                            <Label text="Summary" styleClass="settings-label"/>
+                                            <Label fx:id="aiSummaryLabel" wrapText="true"
+                                                   style="-fx-font-size: 14px;"/>
+                                        </VBox>
+
+                                        <VBox spacing="4">
+                                            <Label text="Severity" styleClass="settings-label"/>
+                                            <Label fx:id="aiSeverityLabel"/>
+                                        </VBox>
+
+                                        <VBox spacing="4">
+                                            <Label text="Possible Causes" styleClass="settings-label"/>
+                                            <ListView fx:id="aiCausesListView" prefHeight="120"/>
+                                        </VBox>
+
+                                        <VBox spacing="4">
+                                            <Label text="Suggested Fixes" styleClass="settings-label"/>
+                                            <ListView fx:id="aiFixesListView" prefHeight="120"/>
+                                        </VBox>
+
+                                        <VBox spacing="4">
+                                            <Label text="Detailed Explanation" styleClass="settings-label"/>
+                                            <Label fx:id="aiExplanationLabel" wrapText="true"
+                                                   styleClass="label-secondary"/>
+                                        </VBox>
+
+                                        <Button text="🔍 Analyze Response" onAction="#handleAnalyze"
+                                                prefWidth="200"/>
+                                    </VBox>
+                                </ScrollPane>
+                            </Tab>
+
+                        </TabPane>
+                    </VBox>
+
+                </SplitPane>
+            </VBox>
+        </center>
+
+    </BorderPane>
+
+    <!-- Loading Overlay -->
+    <VBox fx:id="loadingOverlay" styleClass="loading-overlay" alignment="CENTER"
+          visible="false" managed="false">
+        <ProgressIndicator prefWidth="60" prefHeight="60"/>
+        <Label text="Sending request..." style="-fx-text-fill: #FF6C37; -fx-font-size: 14px; -fx-padding: 12 0 0 0;"/>
+    </VBox>
+
+</StackPane>

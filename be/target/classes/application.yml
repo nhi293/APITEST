@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-tester
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:h2:file:./data/apitesterdb;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: dGhpcyBpcyBhIHZlcnkgc2VjdXJlIHNlY3JldCBrZXkgZm9yIEpXVCB0b2tlbiBnZW5lcmF0aW9u
+    expiration: 86400000
+  ai:
+    ollama:
+      enabled: true
+      base-url: http://localhost:11434
+      model: qwen3:8b
+      timeout-seconds: 120
+
+logging:
+  level:
+    com.apitester: DEBUG
+    org.springframework.security: DEBUG

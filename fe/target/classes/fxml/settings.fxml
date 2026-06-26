@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.apitester.controller.SettingsController"
+           style="-fx-background-color: #1C1C1C;">
+
+    <VBox alignment="CENTER">
+        <VBox styleClass="settings-card" spacing="20">
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button text="← Back" onAction="#handleBack" styleClass="button-secondary,button-small"/>
+                <Label text="Settings" styleClass="settings-title"/>
+            </HBox>
+
+            <Separator/>
+
+            <VBox spacing="16">
+                <VBox spacing="4">
+                    <Label text="API Base URL" styleClass="settings-label"/>
+                    <TextField fx:id="baseUrlField" promptText="http://localhost:8080/api" prefHeight="36"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Request Timeout (seconds)" styleClass="settings-label"/>
+                    <TextField fx:id="timeoutField" promptText="30" prefHeight="36"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="10">
+                    <Label text="Data Management" styleClass="settings-label"/>
+                    <Button text="Clear All History" onAction="#handleClearHistory"
+                            styleClass="button-danger" prefWidth="200"/>
+                </VBox>
+
+                <Separator/>
+
+                <HBox spacing="10">
+                    <Button text="Save Settings" onAction="#handleSave" prefWidth="150"/>
+                    <Button text="Cancel" onAction="#handleBack" styleClass="button-secondary" prefWidth="150"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </VBox>
+</StackPane>
